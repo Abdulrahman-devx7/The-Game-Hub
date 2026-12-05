@@ -2,6 +2,7 @@
 
 #include "GameLauncher.h"
 #include "IGame.h"
+#include "InfinityXO.h"
 #include "PlaceholderGame.h"
 
 #include <iostream>
@@ -56,7 +57,7 @@ public:
         games[GameChoice::FOUR_BY_FOUR_XO] = std::make_unique<PlaceholderGame>("4 x 4 Tic-Tac-Toe");
         games[GameChoice::PYRAMID_XO]      = std::make_unique<PlaceholderGame>("Pyramid Tic-Tac-Toe");
         games[GameChoice::OBSTACLES_XO]    = std::make_unique<PlaceholderGame>("Obstacles Tic-Tac-Toe");
-        games[GameChoice::INFINITY_XO]     = std::make_unique<PlaceholderGame>("Infinity Tic-Tac-Toe");
+        games[GameChoice::INFINITY_XO]     = std::make_unique<GameLauncher<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity Tic-Tac-Toe");
         games[GameChoice::MEMORY_XO]       = std::make_unique<PlaceholderGame>("Memory Tic-Tac-Toe");
     }
 
