@@ -4,6 +4,7 @@
 #include "IGame.h"
 #include "InfinityXO.h"
 #include "PlaceholderGame.h"
+#include "MemoryXO.h"
 
 #include <iostream>
 #include <limits>
@@ -33,32 +34,30 @@ private:
     void display_menu() const
     {
         std::cout << "\n====================================\n"
-            << "       FCAI Board Games Hub\n"
-            << "====================================\n";
-
-        for (const auto& [choice, game] : games)
+                  << "       FCAI Board Games Hub\n"
+                  << "====================================\n";
+        for (const auto &[choice, game] : games)
         {
             std::cout << static_cast<int>(choice) << ". " << game->get_name() << "\n";
         }
-
         std::cout << "0. Exit\n"
-            << "Choose a game: ";
+                  << "Choose a game: ";
     }
 
 public:
     GameHub()
     {
-        games[GameChoice::SUS]             = std::make_unique<PlaceholderGame>("SUS");
-        games[GameChoice::FOUR_IN_A_ROW]   = std::make_unique<PlaceholderGame>("Four-in-a-row");
+        games[GameChoice::SUS] = std::make_unique<PlaceholderGame>("SUS");
+        games[GameChoice::FOUR_IN_A_ROW] = std::make_unique<PlaceholderGame>("Four-in-a-row");
         games[GameChoice::FIVE_BY_FIVE_XO] = std::make_unique<PlaceholderGame>("5 x 5 Tic-Tac-Toe");
-        games[GameChoice::WORD_XO]         = std::make_unique<PlaceholderGame>("Word Tic-Tac-Toe");
-        games[GameChoice::MISERE_XO]       = std::make_unique<PlaceholderGame>("Misere Tic-Tac-Toe");
-        games[GameChoice::DIAMOND_XO]      = std::make_unique<PlaceholderGame>("Diamond Tic-Tac-Toe");
+        games[GameChoice::WORD_XO] = std::make_unique<PlaceholderGame>("Word Tic-Tac-Toe");
+        games[GameChoice::MISERE_XO] = std::make_unique<PlaceholderGame>("Misere Tic-Tac-Toe");
+        games[GameChoice::DIAMOND_XO] = std::make_unique<PlaceholderGame>("Diamond Tic-Tac-Toe");
         games[GameChoice::FOUR_BY_FOUR_XO] = std::make_unique<PlaceholderGame>("4 x 4 Tic-Tac-Toe");
-        games[GameChoice::PYRAMID_XO]      = std::make_unique<PlaceholderGame>("Pyramid Tic-Tac-Toe");
-        games[GameChoice::OBSTACLES_XO]    = std::make_unique<PlaceholderGame>("Obstacles Tic-Tac-Toe");
-        games[GameChoice::INFINITY_XO]     = std::make_unique<GameLauncher<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity Tic-Tac-Toe");
-        games[GameChoice::MEMORY_XO]       = std::make_unique<PlaceholderGame>("Memory Tic-Tac-Toe");
+        games[GameChoice::PYRAMID_XO] = std::make_unique<PlaceholderGame>("Pyramid Tic-Tac-Toe");
+        games[GameChoice::OBSTACLES_XO] = std::make_unique<PlaceholderGame>("Obstacles Tic-Tac-Toe");
+        games[GameChoice::INFINITY_XO] = std::make_unique<GameLauncher<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity Tic-Tac-Toe");
+        games[GameChoice::MEMORY_XO] = std::make_unique<GameLauncher<char,MemoryXOBoard, MemoryXOConsoleUI>>("Memory Tic-Tac-Toe");
     }
 
     void run()
