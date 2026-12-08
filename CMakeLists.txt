@@ -7,4 +7,4 @@ add_executable(board_game main.cpp
         BoardGame_Framework.h
         XO_Game.cpp
         InfinityXO.h
-        Obstacles_Game.cpp)
+        Obstacles_Game.h)
