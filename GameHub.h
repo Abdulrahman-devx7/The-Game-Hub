@@ -1,19 +1,21 @@
 #pragma once
 
-#include "GameLauncher.h"
+#include <iostream>
+#include <limits>
+#include <map>
+#include <memory>
+
 #include "IGame.h"
-#include "InfinityXO.h"
 #include "PlaceholderGame.h"
+#include "GameLauncher.h"
+#include "InfinityXO.h"
 #include "MemoryXO.h"
 #include "Obstacles_Game.h"
 #include "DiamondXO.h"
 #include "MisereXO.h"
 #include "FourByFourXO.h"
 #include "PyramidXO.h"
-#include <iostream>
-#include <limits>
-#include <map>
-#include <memory>
+#include "SUS_Game.h"
 
 enum class GameChoice
 {
@@ -51,7 +53,7 @@ private:
 public:
     GameHub()
     {
-        games[GameChoice::SUS] = std::make_unique<PlaceholderGame>("SUS");
+        games[GameChoice::SUS] = std::make_unique<GameLauncher<char, SUSBoard, SUSConsoleUI>>("SUS");
         games[GameChoice::FOUR_IN_A_ROW] = std::make_unique<PlaceholderGame>("Four-in-a-row");
         games[GameChoice::FIVE_BY_FIVE_XO] = std::make_unique<PlaceholderGame>("5 x 5 Tic-Tac-Toe");
         games[GameChoice::WORD_XO] = std::make_unique<PlaceholderGame>("Word Tic-Tac-Toe");
