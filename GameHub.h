@@ -6,6 +6,8 @@
 #include "PlaceholderGame.h"
 #include "MemoryXO.h"
 #include "Obstacles_Game.h"
+#include "DiamondXO.h"
+#include "MisereXO.h"
 #include <iostream>
 #include <limits>
 #include <map>
@@ -51,8 +53,8 @@ public:
         games[GameChoice::FOUR_IN_A_ROW] = std::make_unique<PlaceholderGame>("Four-in-a-row");
         games[GameChoice::FIVE_BY_FIVE_XO] = std::make_unique<PlaceholderGame>("5 x 5 Tic-Tac-Toe");
         games[GameChoice::WORD_XO] = std::make_unique<PlaceholderGame>("Word Tic-Tac-Toe");
-        games[GameChoice::MISERE_XO] = std::make_unique<PlaceholderGame>("Misere Tic-Tac-Toe");
-        games[GameChoice::DIAMOND_XO] = std::make_unique<PlaceholderGame>("Diamond Tic-Tac-Toe");
+        games[GameChoice::MISERE_XO] = std::make_unique<GameLauncher<char, MisereXOBoard, MisereXOConsoleUI>>("Misere Tic-Tac-Toe");
+        games[GameChoice::DIAMOND_XO] = std::make_unique<GameLauncher<char, DiamondXOBoard, DiamondXOConsoleUI>>("Diamond Tic-Tac-Toe");
         games[GameChoice::FOUR_BY_FOUR_XO] = std::make_unique<PlaceholderGame>("4 x 4 Tic-Tac-Toe");
         games[GameChoice::PYRAMID_XO] = std::make_unique<PlaceholderGame>("Pyramid Tic-Tac-Toe");
         games[GameChoice::OBSTACLES_XO] = std::make_unique<GameLauncher<char, ObstaclesBoard, ObstaclesConsoleUI>>("Obstacles Tic-Tac-Toe");
