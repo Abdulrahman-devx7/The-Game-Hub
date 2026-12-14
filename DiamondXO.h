@@ -68,61 +68,121 @@ public:
         XOMatchType matchFour = XOMatchType::None;
         XOMatchType matchThree = XOMatchType::None;
 
-        // This if conditions before the loops are added so as not to loop against a correct existent match
-        // for the 4 points has been found It's impossible to have a horizontal and vertical match of 4 
-        // points in the same time, because bythe time you make a match of 4 points in a different 
-        // direction, you'll have made a different match of 3
+        //=======================================================ALGORITHM ELABORATION========================================================
 
+        // As the window size for a match of 4 is starts from y and ends with y+3, or x and X+3 vertically, and after properly determining the
+        // correct window boundaries in checkDiamondBoundaries, we can go along the whole 7*7 matrix. We initially check if whatever spot we're
+        // on is a valid place in the diamond or not, and then check if the boundaries of the window even exist or not, because if so, we do scan
+        // all its blocks looking for a match. We keep doing this till we've window-slided over the diamond's BOUNDARIES thoroughly to check for 
+        // matches
 
-        for (int i = 0; i < 2; i++)
+        for (int x = 0; x < 7; x++)
         {
-            if (board[2][i] == s && board[2][1 + i] == s && board[2][2 + i] == s && board[2][3 + i] == s)
-                matchFour = XOMatchType::Horizontal;
+            for (int y = 0; y < 7; y++)
+            {
+                if (!checkDiamondBoundaries(x, y))
+                    continue;
 
-            else if (board[i][2] == s && board[i + 1][2] == s && board[i + 2][2] == s && board[3 + i][2] == s)
-                matchFour = XOMatchType::Vertical;
+                if (checkDiamondBoundaries(x, y + 3) &&
+                    board[x][y] == s && board[x][y + 1] == s &&
+                    board[x][y + 2] == s && board[x][y + 3] == s)
+                    matchFour = XOMatchType::Horizontal;
+
+                if (checkDiamondBoundaries(x + 3, y) &&
+                    board[x][y] == s && board[x + 1][y] == s &&
+                    board[x + 2][y] == s && board[x + 3][y] == s)
+                    matchFour = XOMatchType::Vertical;
+            }
         }
 
-        // A sliding window over the two longest horizontal and vertical bars because a match of 3 could be there
-        for (int i = 0; i < 3; i++)
+        // We do the exact same thing here, but our window isn't a sliding window, but instead of that a full window consisting of 4 blocks.
+        // So along the diagonals of the 5*5 grid from the 7*7 matrix, you'd be seeing a window of 4 blocks that you can visually move along
+        // the 5*5 grid to see all the possibities of that match of 4 happening diagonally either on one side or the other (VISUALIZE PLS).
+        // So to detect a start of a diagonal, we need to check if a full diagonal exists on correct bounds or not from where we're starting.
+        // Thus, we logically move 3 Xs and 3 Ys to form a window of 3 diagonally and then check. We keep doing this and if you visualize on
+        // a 5*5 grid, I'd point to all the potential diagonals in either way and what happens and how the code reaches or moves along the 
+        // whole grid to scan all the diagonals. 
+
+        for (int x = 0; x < 7; x++)
         {
-            if (board[2][i] == s && board[2][i + 1] == s && board[2][i + 2] == s)
-                matchThree = XOMatchType::Horizontal;
+            for (int y = 0; y < 7; y++)
+            {
+                if (!checkDiamondBoundaries(x, y))
+                    continue;
 
-            if (isCorrectMatches(matchThree, matchFour))
-                return true;
+                if (checkDiamondBoundaries(x + 3, y + 3) &&
+                    board[x][y] == s && board[x + 1][y + 1] == s &&
+                    board[x + 2][y + 2] == s && board[x + 3][y + 3] == s)
+                    matchFour = XOMatchType::Diagonal;
 
-            else if (board[i][2] == s && board[i + 1][2] == s && board[i + 2][2] == s)
-                matchThree = XOMatchType::Vertical;
-
-            if (isCorrectMatches(matchThree, matchFour))
-                return true;
-
+                // Subtract 3 from y instead of adding to go in the other side diagonally
+                if (checkDiamondBoundaries(x + 3, y - 3) &&
+                    board[x][y] == s && board[x + 1][y - 1] == s &&
+                    board[x + 2][y - 2] == s && board[x + 3][y - 3] == s)
+                    matchFour = XOMatchType::Diagonal;
+            }
         }
 
-        for (int i = 1; i < 4; ++i)
+        // At this point, we start scanning for matches of 3 and do literally the exact same thing but with just more sliding windows
+        // and possibilities. So we're just looking in more places and more widely. We also trigger early exit once a match of 3 is 
+        // found with a match of 4.
+
+
+        for (int x = 0; x < 7; x++)
         {
-            if ((board[i][1] == s && board[i][2] == s && board[i][3] == s))
-                matchThree = XOMatchType::Horizontal;
+            for (int y = 0; y < 7; y++)
+            {
+                if (!checkDiamondBoundaries(x, y))
+                    continue;
 
-            if (isCorrectMatches(matchThree, matchFour))
-                return true;
+                if (checkDiamondBoundaries(x, y + 2) &&
+                    board[x][y] == s && board[x][y + 1] == s && board[x][y + 2] == s)
+                {
+                    matchThree = XOMatchType::Horizontal;
 
-            else if ((board[1][i] == s && board[2][i] == s && board[3][i] == s))
-                matchThree = XOMatchType::Vertical;
+                    if (isCorrectMatches(matchThree, matchFour))
+                        return true;
+                }
 
-            if (isCorrectMatches(matchThree, matchFour))
-                return true;
+                if (checkDiamondBoundaries(x + 2, y) &&
+                    board[x][y] == s && board[x + 1][y] == s && board[x + 2][y] == s)
+                {
+                    matchThree = XOMatchType::Vertical;
+
+                    if (isCorrectMatches(matchThree, matchFour))
+                        return true;
+                }
+            }
         }
 
-        for (int i = 0; i < 3; i++)
+        for (int x = 0; x < 7; x++)
         {
-            if ((board[0 + i][2 - i] == s && board[i + 1][3 - i] == s && board[i + 2][4 - i] == s) ||
-                (board[0 + i][2 + i] == s && board[i + 1][1 + i] == s && board[i + 2][i] == s))
-                matchThree = XOMatchType::Diagonal;
+            for (int y = 0; y < 7; y++)
+            {
+                if (!checkDiamondBoundaries(x, y))
+                    continue;
+
+                if (checkDiamondBoundaries(x + 2, y + 2) &&
+                    board[x][y] == s && board[x + 1][y + 1] == s && board[x + 2][y + 2] == s)
+                {
+                    matchThree = XOMatchType::Diagonal;
+
+                    if (isCorrectMatches(matchThree, matchFour))
+                        return true;
+                }
+
+                if (checkDiamondBoundaries(x + 2, y - 2) &&
+                    board[x][y] == s && board[x + 1][y - 1] == s && board[x + 2][y - 2] == s)
+                {
+                    matchThree = XOMatchType::Diagonal;
+
+                    if (isCorrectMatches(matchThree, matchFour))
+                        return true;
+                }
+            }
         }
 
-        return (matchThree != matchFour) && (matchFour != XOMatchType::None) && (matchThree != XOMatchType::None);
+        return false;
     }
 
     bool is_draw(const bgf::Player<char>& player) const override
