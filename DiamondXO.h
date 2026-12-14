@@ -25,20 +25,23 @@ private:
 
 public: 
     DiamondXOBoard()
-        : bgf::Board<char>(5, 5, ' ')
+        : bgf::Board<char>(7, 7, ' ')
     {
     }
 
     static bool checkDiamondBoundaries(const int x, const int y)
     {
-        if ((y == 0) || (y == 4))
-            return x == 2;
+        if ((y == 0) || (y == 6))
+            return x == 3;
 
-        else if ((y == 1) || (y == 3))
-            return (x == 1) || (x == 2) || (x == 3);
+        else if ((y == 1) || (y == 5))
+            return (x == 2) || (x == 3) || (x == 4);
 
-        else if (y == 2)
-            return (x == 0) || (x == 1) || (x == 2) || (x == 3) || (x == 4);
+        else if ((y == 2) || (y == 4))
+            return (x == 1) || (x == 2) || (x == 3) || (x == 4) || (x == 5);
+
+        else if (y == 3)
+            return (x == 0) || (x == 1) || (x == 2) || (x == 3) || (x == 4) || (x == 5) || (x == 6);
 
         else
             return false;
@@ -124,7 +127,7 @@ public:
 
     bool is_draw(const bgf::Player<char>& player) const override
     {
-        return (n_moves == 13) && !is_win(player);
+        return (n_moves == 25) && !is_win(player);
     }
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override
