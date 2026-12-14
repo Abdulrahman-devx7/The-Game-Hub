@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "IGame.h"
+#include "FourInARow_Game.h"
 #include "PlaceholderGame.h"
 #include "GameLauncher.h"
 #include "InfinityXO.h"
@@ -54,7 +55,7 @@ public:
     GameHub()
     {
         games[GameChoice::SUS] = std::make_unique<GameLauncher<char, SUSBoard, SUSConsoleUI>>("SUS");
-        games[GameChoice::FOUR_IN_A_ROW] = std::make_unique<PlaceholderGame>("Four-in-a-row");
+        games[GameChoice::FOUR_IN_A_ROW] = std::make_unique<GameLauncher<char, FourInARowBoard, FourInARowConsoleUI>>("Four-in-a-row");
         games[GameChoice::FIVE_BY_FIVE_XO] = std::make_unique<PlaceholderGame>("5 x 5 Tic-Tac-Toe");
         games[GameChoice::WORD_XO] = std::make_unique<PlaceholderGame>("Word Tic-Tac-Toe");
         games[GameChoice::MISERE_XO] = std::make_unique<GameLauncher<char, MisereXOBoard, MisereXOConsoleUI>>("Misere Tic-Tac-Toe");

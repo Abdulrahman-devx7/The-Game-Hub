@@ -1,7 +1,8 @@
-
 #pragma once
 
 #include "BoardGame_Framework.h"
+#include "FourInARow_AI.h"
+
 #include <iostream>
 #include <array>
 #include <memory>
@@ -39,41 +40,57 @@ public:
     {
         char sym = player.get_symbol();
 
-       
+
         for (int r = 0; r < rows; r++)
+        {
             for (int c = 0; c <= columns - 4; c++)
+            {
                 if (board[r][c] == sym &&
                     board[r][c + 1] == sym &&
                     board[r][c + 2] == sym &&
                     board[r][c + 3] == sym)
                     return true;
+            }
+        }
 
-        
+
         for (int r = 0; r <= rows - 4; r++)
+        {
             for (int c = 0; c < columns; c++)
+            {
                 if (board[r][c] == sym &&
                     board[r + 1][c] == sym &&
                     board[r + 2][c] == sym &&
                     board[r + 3][c] == sym)
                     return true;
+            }
+        }
 
-        
+
         for (int r = 0; r <= rows - 4; r++)
+        {
             for (int c = 0; c <= columns - 4; c++)
+            {
                 if (board[r][c] == sym &&
                     board[r + 1][c + 1] == sym &&
                     board[r + 2][c + 2] == sym &&
                     board[r + 3][c + 3] == sym)
                     return true;
+            }
+        }
 
-       
+
         for (int r = 3; r < rows; r++)
+        {
             for (int c = 0; c <= columns - 4; c++)
+            {
                 if (board[r][c] == sym &&
                     board[r - 1][c + 1] == sym &&
                     board[r - 2][c + 2] == sym &&
                     board[r - 3][c + 3] == sym)
                     return true;
+            }
+        }
 
         return false;
     }
@@ -90,7 +107,9 @@ public:
         for (int c = 0; c < columns; c++)
         {
             if (board[0][c] == ' ')
+            {
                 moves.emplace_back(0, c, symbol);
+            }
         }
 
         return moves;
@@ -112,29 +131,42 @@ public:
         std::cout << "Enter Player 1 (X) name: ";
         std::cin >> name1;
 
-        std::cout << "Choose type (1. Human, 2. Random AI): ";
+        std::cout << "Choose type (1. Human, 2. Random AI, 3. Smart AI): ";
         std::cin >> type1;
 
         std::cout << "Enter Player 2 (O) name: ";
         std::cin >> name2;
 
-        std::cout << "Choose type (1. Human, 2. Random AI): ";
+        std::cout << "Choose type (1. Human, 2. Random AI, 3. Smart AI): ";
         std::cin >> type2;
 
-        std::shared_ptr<bgf::Player<char>> p1;
-        std::shared_ptr<bgf::Player<char>> p2;
+        auto create_player = [](
+            const std::string& name,
+            char symbol,
+            int type
+            ) -> std::shared_ptr<bgf::Player<char>>
+            {
+                if (type == 2)
+                {
+                    return std::make_shared<bgf::RandomPlayer<char>>(
+                        name, symbol
+                    );
+                }
 
-        if (type1 == 2)
-            p1 = std::make_shared<bgf::RandomPlayer<char>>(name1, 'X');
-        else
-            p1 = std::make_shared<bgf::Player<char>>(
-                name1, 'X', bgf::PlayerType::HUMAN);
+                if (type == 3)
+                {
+                    return std::make_shared<FourInARowAIPlayer>(
+                        name, symbol
+                    );
+                }
 
-        if (type2 == 2)
-            p2 = std::make_shared<bgf::RandomPlayer<char>>(name2, 'O');
-        else
-            p2 = std::make_shared<bgf::Player<char>>(
-                name2, 'O', bgf::PlayerType::HUMAN);
+                return std::make_shared<bgf::Player<char>>(
+                    name, symbol, bgf::PlayerType::HUMAN
+                );
+            };
+
+        auto p1 = create_player(name1, 'X', type1);
+        auto p2 = create_player(name2, 'O', type2);
 
         return { p1, p2 };
     }
@@ -165,7 +197,9 @@ public:
                     continue;
                 }
 
-                return bgf::Move<char>(0, col, player.get_symbol());
+                return bgf::Move<char>(
+                    0, col, player.get_symbol()
+                );
             }
             catch (const std::exception&)
             {
