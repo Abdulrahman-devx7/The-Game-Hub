@@ -193,31 +193,45 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override
     {
         vector<bgf::Move<char>> moves;
-        moves.reserve(13 - n_moves);
+        moves.reserve(25 - n_moves);
 
-        int x = 2;
+        int x = 3;
 
-        for (int y = 0; y < 5; y++)
+        for (int y = 0; y < 7; y++)
         {
             // This step is always consistent whether you're going up or down or just staying as you're as if you're 
-            // on the boundaries at y = 0 or y = 4
-            if(board[x][y]==BLANK)
+            // on the boundaries at y = 0 or y = 6
+            if (board[x][y] == BLANK)
                 moves.emplace_back(x, y, symbol);
 
-            if ( (y == 1) || (y == 3) )
+            if ((y == 1) || (y == 5))
             {
-                if(board[x-1][y] == BLANK)
+                if (board[x - 1][y] == BLANK)
                     moves.emplace_back(x - 1, y, symbol);
 
-                if(board[x+1][y] == BLANK)
+                if (board[x + 1][y] == BLANK)
                     moves.emplace_back(x + 1, y, symbol);
             }
-            else if (y == 2)
+            else if ((y == 2) || (y == 4))
             {
-                if (board[x-1][y] == BLANK)
+                if (board[x - 1][y] == BLANK)
                     moves.emplace_back(x - 1, y, symbol);
 
+                if (board[x + 1][y] == BLANK)
+                    moves.emplace_back(x + 1, y, symbol);
+
+                if (board[x - 2][y] == BLANK)
+                    moves.emplace_back(x - 2, y, symbol);
+
+                if (board[x + 2][y] == BLANK)
+                    moves.emplace_back(x + 2, y, symbol);
+            }
+            else if (y == 3)
+            {
                 if (board[x - 1][y] == BLANK)
+                    moves.emplace_back(x - 1, y, symbol);
+
+                if (board[x + 1][y] == BLANK)
                     moves.emplace_back(x + 1, y, symbol);
 
                 if (board[x - 2][y] == BLANK)
@@ -226,6 +240,11 @@ public:
                 if (board[x + 2][y] == BLANK)
                     moves.emplace_back(x + 2, y, symbol);
 
+                if (board[x - 3][y] == BLANK)
+                    moves.emplace_back(x - 3, y, symbol);
+
+                if (board[x + 3][y] == BLANK)
+                    moves.emplace_back(x + 3, y, symbol);
             }
         }
 
