@@ -61,6 +61,22 @@ public:
         return true;
     }
 
+    std::vector<std::vector<char>> get_display_matrix() const override
+    {
+        std::vector<std::vector<char>> display = board;
+
+        for (int x = 0; x < 7; x++)
+        {
+            for (int y = 0; y < 7; y++)
+            {
+                if (!checkDiamondBoundaries(x, y))
+                    display[x][y] = '#';
+            }
+        }
+
+        return display;
+    }
+
     bool is_win(const bgf::Player<char>& player) const override
     {
         char s = player.get_symbol();
@@ -267,7 +283,7 @@ private:
         while (cin.fail() || !DiamondXOBoard::checkDiamondBoundaries(x, y))
         {
             clearStream();
-            cout << "\nPlease, stick to the provided formulas to play diamond XO properly\n";
+            cout << "\nPlease, merely use the slots you can see empty on the board!\n";
             cin >> x >> y;
         }
     }
@@ -325,8 +341,7 @@ public:
 
         std::cout << "\n" << player.get_name()
             << " (" << player.get_symbol()
-            << "), In order to use a valid entry in diamond XO, use these formulas to follow the 5*5 diamond shape:\n"
-            << "If y=0 or y=4, x=2 only\nIf y=1 or y=3, x=2(+-)1 or x=2\nIf y=2, x=2(+-)2 or x=2(+-)1 or x=2\n\n";
+            << "), enter x and y such that you commit to the available proper blocks you can see on the board ";
 
         readCoordinates(x, y);
 
