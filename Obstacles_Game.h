@@ -6,6 +6,7 @@
 
 class ObstaclesBoard : public bgf::Board<char> {
 private:
+    static constexpr char BLANK = ' ';
     void add_obstacles();
 
 public:
@@ -65,6 +66,7 @@ inline bool ObstaclesBoard::update_board(const bgf::Move<char>& move) {
 inline bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
     char s = player.get_symbol();
 
+    // horizontal
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 3; j++) {
             if (board[i][j] == s && board[i][j+1] == s && board[i][j+2] == s && board[i][j+3] == s) {
@@ -73,6 +75,7 @@ inline bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
         }
     }
 
+    //vertical
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 3; j++) {
             if (board [j][i] == s && board[j+1][i] == s && board[j+2][i] == s && board[j+3][i] ==s) {
@@ -81,6 +84,7 @@ inline bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
         }
     }
 
+    // diagonal (-ve slope)
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
             if (board [i][j] == s && board[i+1][j+1] == s && board[i+2][j+2] == s && board[i+3][j+3] ==s) {
@@ -89,6 +93,7 @@ inline bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
         }
     }
 
+    // diagonal (+ve slope)
     for (int i = 0; i < 3; i++) {
         for (int j = 5; j >= 3; j--) {
             if (board [i][j] == s && board[i+1][j-1] == s && board[i+2][j-2] == s && board[i+3][j-3] ==s) {
@@ -111,7 +116,7 @@ inline vector<bgf::Move<char>> ObstaclesBoard::get_valid_moves(char symbol) cons
 
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 6; j++) {
-            if (board[i][j] == ' ') {
+            if (board[i][j] == BLANK) {
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -121,7 +126,7 @@ inline vector<bgf::Move<char>> ObstaclesBoard::get_valid_moves(char symbol) cons
 
 inline void no_AI() {
     cout << "There is no AI player up till now, it will be ready soon.\n"
-            "default: Human.\n\n";
+            "default: Random.\n\n";
 }
 inline std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstaclesConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
@@ -132,7 +137,7 @@ inline std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstaclesConsoleUI::set
                 return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
             case bgf::PlayerType::AI:
                 no_AI();
-                return make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+                return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
             default:
                 return make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
