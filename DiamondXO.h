@@ -16,7 +16,7 @@ class DiamondXOBoard : public bgf::Board<char>
 private:
     static constexpr char BLANK = ' ';
 
-    enum class XOMatchType { Horizontal, Vertical, Diagonal, None };
+    enum class XOMatchType { Horizontal, Vertical, MainDiagonal, OtherDiagonal, None };
     
     const bool isCorrectMatches(XOMatchType matchThree, XOMatchType matchFour) const 
     {
@@ -129,13 +129,13 @@ public:
                 if (checkDiamondBoundaries(x + 3, y + 3) &&
                     board[x][y] == s && board[x + 1][y + 1] == s &&
                     board[x + 2][y + 2] == s && board[x + 3][y + 3] == s)
-                    matchFour = XOMatchType::Diagonal;
+                    matchFour = XOMatchType::MainDiagonal;
 
                 // Subtract 3 from y instead of adding to go in the other side diagonally
                 if (checkDiamondBoundaries(x + 3, y - 3) &&
                     board[x][y] == s && board[x + 1][y - 1] == s &&
                     board[x + 2][y - 2] == s && board[x + 3][y - 3] == s)
-                    matchFour = XOMatchType::Diagonal;
+                    matchFour = XOMatchType::OtherDiagonal;
             }
         }
 
@@ -181,7 +181,7 @@ public:
                 if (checkDiamondBoundaries(x + 2, y + 2) &&
                     board[x][y] == s && board[x + 1][y + 1] == s && board[x + 2][y + 2] == s)
                 {
-                    matchThree = XOMatchType::Diagonal;
+                    matchThree = XOMatchType::MainDiagonal;
 
                     if (isCorrectMatches(matchThree, matchFour))
                         return true;
@@ -190,7 +190,7 @@ public:
                 if (checkDiamondBoundaries(x + 2, y - 2) &&
                     board[x][y] == s && board[x + 1][y - 1] == s && board[x + 2][y - 2] == s)
                 {
-                    matchThree = XOMatchType::Diagonal;
+                    matchThree = XOMatchType::OtherDiagonal;
 
                     if (isCorrectMatches(matchThree, matchFour))
                         return true;
