@@ -32,5 +32,6 @@ public:
 
         bgf::GameEngine<T> engine(board, players, ui);
         engine.run();
+        ui->display_board_matrix(board->get_board_matrix());
     }
 };
