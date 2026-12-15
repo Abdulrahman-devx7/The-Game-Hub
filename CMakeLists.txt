@@ -3,8 +3,13 @@ project(board_game)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(board_game main.cpp
+add_executable(board_game
         BoardGame_Framework.h
-        XO_Game.cpp
         InfinityXO.h
-        Obstacles_Game.h)
+        Obstacles_Game.h
+        PlaceholderGame.h
+        PlaceholderGame.h
+        GameHub.h
+        "The Game Hub.cpp"
+        "five_by_five_XO.h"
+        "Word_XO.h")

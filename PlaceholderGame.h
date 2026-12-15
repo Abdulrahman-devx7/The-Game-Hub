@@ -16,7 +16,6 @@ public:
         : title(title)
     {
     }
-
     std::string get_name() const override
     {
         return title;
