@@ -19,6 +19,7 @@ public:
 };
 
 class ObstaclesConsoleUI : public bgf::ConsoleUI<char> {
+    void no_AI();
 public:
     ObstaclesConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
@@ -75,7 +76,7 @@ inline bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
         }
     }
 
-    //vertical
+    // vertical
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 3; j++) {
             if (board [j][i] == s && board[j+1][i] == s && board[j+2][i] == s && board[j+3][i] ==s) {
@@ -124,10 +125,11 @@ inline vector<bgf::Move<char>> ObstaclesBoard::get_valid_moves(char symbol) cons
     return moves;
 }
 
-inline void no_AI() {
-    cout << "There is no AI player up till now, it will be ready soon.\n"
-            "default: Random.\n\n";
+inline void ObstaclesConsoleUI::no_AI() {
+    std::cout << "There is no AI player up till now, it will be ready soon.\n"
+                "default: Random.\n\n";
 }
+
 inline std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstaclesConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         string name = prompt_player_name(label);

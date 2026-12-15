@@ -11,4 +11,5 @@ add_executable(board_game
         PlaceholderGame.h
         GameHub.h
         "The Game Hub.cpp"
-        "five_by_five_XO.h")
+        "five_by_five_XO.h"
+        "Word_XO.h")

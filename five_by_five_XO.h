@@ -132,8 +132,12 @@ public:
 };
 
 class five_by_fiveConsoleUI : public bgf::ConsoleUI<char> {
+    void no_AI() {
+        std::cout << "There is no AI player up till now, it will be ready soon.\n"
+                "default: Random.\n\n";
+    }
 public:
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() {
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
         auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
             std::string name = prompt_player_name(label);
             bgf::PlayerType type = prompt_player_type(label);
@@ -153,7 +157,7 @@ public:
         };
     }
 
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char> &player) {
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char> &player) override {
         int x, y;
         std::cout << "\nPlayer " << player.get_name() << "(" << player.get_symbol()
         << ") enter position \n x, y : ";
