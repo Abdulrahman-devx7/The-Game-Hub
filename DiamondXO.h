@@ -290,7 +290,7 @@ private:
 
 public:
     DiamondXOConsoleUI()
-        : bgf::ConsoleUI<char>(5)
+        : bgf::ConsoleUI<char>(7)
     {
     }
 
