@@ -111,7 +111,7 @@ public:
     }
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override  {
-        vector<bgf::Move<char>> valid_moves;
+        std::vector<bgf::Move<char>> valid_moves;
         valid_moves.reserve(rows*columns - n_moves);
 
         for (int i = 0; i < rows; i++) {
@@ -127,7 +127,7 @@ public:
 
 class five_by_fiveRandomPlayer : public bgf::RandomPlayer<char> {
 public:
-    five_by_fiveRandomPlayer(string name, char symbol) : RandomPlayer<char>(std::move(name), symbol) {
+    five_by_fiveRandomPlayer(std::string name, char symbol) : RandomPlayer<char>(std::move(name), symbol) {
     }
 };
 

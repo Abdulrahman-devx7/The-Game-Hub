@@ -64,6 +64,9 @@ public:
         games[GameChoice::DIAMOND_XO] = std::make_unique<GameLauncher<char, DiamondXOBoard, DiamondXOConsoleUI>>("Diamond Tic-Tac-Toe");
         games[GameChoice::FOUR_BY_FOUR_XO] = std::make_unique<GameLauncher<char, FourByFourXOBoard, FourByFourXOConsoleUI>>("4 x 4 Tic-Tac-Toe");
         games[GameChoice::PYRAMID_XO] = std::make_unique<GameLauncher<char, PyramidXOBoard, PyramidXOConsoleUI>>("Pyramid Tic-Tac-Toe");
+        games[GameChoice::OBSTACLES_XO] = std::make_unique<GameLauncher<char, ObstaclesBoard, ObstaclesConsoleUI>>("Obstacles Tic-Tac-Toe");
+        games[GameChoice::INFINITY_XO] = std::make_unique<GameLauncher<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity Tic-Tac-Toe");
+        games[GameChoice::MEMORY_XO] = std::make_unique<GameLauncher<char,MemoryXOBoard, MemoryXOConsoleUI>>("Memory Tic-Tac-Toe");
     }
 
     void run()
@@ -75,7 +78,7 @@ public:
             int choice = -1;
             if (!(std::cin >> choice))
             {
-                std::cin.clear()
+                std::cin.clear();
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 continue;
             }
