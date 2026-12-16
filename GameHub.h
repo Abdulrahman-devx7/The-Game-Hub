@@ -75,7 +75,7 @@ public:
             int choice = -1;
             if (!(std::cin >> choice))
             {
-                std::cin.clear()
+                std::cin.clear();
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 continue;
             }
