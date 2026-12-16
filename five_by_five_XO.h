@@ -111,7 +111,7 @@ public:
     }
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override  {
-        vector<bgf::Move<char>> valid_moves;
+        std::vector<bgf::Move<char>> valid_moves;
         valid_moves.reserve(rows*columns - n_moves);
 
         for (int i = 0; i < rows; i++) {
