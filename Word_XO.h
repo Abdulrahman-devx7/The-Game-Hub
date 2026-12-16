@@ -166,7 +166,7 @@ public:
         char l;
         std::cout << "\nPlayer " << player.get_name() << "(" << player.get_symbol()
         << ") enter position and letter \n x, y, letter: ";
-        while (!(std::cin >> x >> y >> l) || x < 0 || x > 2 || y < 0 || y > 2) {
+        while (!(std::cin >> x >> y >> l) || x < 0 || x > 2 || y < 0 || y > 2 || !std::isalpha(l)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Invalid input, please enter a value between 0 & 2!\n";
