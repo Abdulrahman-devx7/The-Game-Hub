@@ -125,12 +125,6 @@ public:
     }
 };
 
-class five_by_fiveRandomPlayer : public bgf::RandomPlayer<char> {
-public:
-    five_by_fiveRandomPlayer(std::string name, char symbol) : RandomPlayer<char>(std::move(name), symbol) {
-    }
-};
-
 class five_by_fiveConsoleUI : public bgf::ConsoleUI<char> {
     void no_AI() {
         std::cout << "There is no AI player up till now, it will be ready soon.\n"
